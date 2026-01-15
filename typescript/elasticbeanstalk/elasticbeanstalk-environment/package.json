@@ -16,12 +16,12 @@
   "license": "Apache-2.0",
   "devDependencies": {
     "@types/node": "^8.10.40",
-    "typescript": "~3.7.2",
-    "aws-cdk": "*"
+    "typescript": "~5.7.0",
+    "aws-cdk": "^2.182.0"
   },
   "dependencies": {
-    "@aws-cdk/aws-elasticbeanstalk": "*",
-    "@aws-cdk/core": "*",
-    "source-map-support": "^0.5.9"
+    "source-map-support": "^0.5.9",
+    "aws-cdk-lib": "^2.182.0",
+    "constructs": "^10.0.0"
   }
 }

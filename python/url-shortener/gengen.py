@@ -3,7 +3,7 @@ from aws_cdk import aws_ecs, aws_ec2
 
 
 # a user-defined construct
-# just a class the inherits from the core.Construct base class
+# just a class the inherits from the Construct base class
 class GenGen(Construct):
     """
     An HTTP traffic generator.

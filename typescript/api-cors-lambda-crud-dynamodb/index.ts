@@ -1,7 +1,9 @@
-import apigateway = require('@aws-cdk/aws-apigateway'); 
-import dynamodb = require('@aws-cdk/aws-dynamodb');
-import lambda = require('@aws-cdk/aws-lambda');
-import cdk = require('@aws-cdk/core');
+import {
+  aws_apigateway as apigateway,
+  aws_dynamodb as dynamodb,
+  aws_lambda as lambda,
+  cdk
+} from 'aws-cdk-lib';
 
 export class ApiLambdaCrudDynamoDBStack extends cdk.Stack {
   constructor(app: cdk.App, id: string) {

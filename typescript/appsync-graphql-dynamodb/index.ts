@@ -1,8 +1,10 @@
-import cdk = require('@aws-cdk/core');
+
+import { Construct } from 'constructs';
+import { cdk } from 'aws-cdk-lib';
+
 import { CfnGraphQLApi, CfnApiKey, CfnGraphQLSchema, CfnDataSource, CfnResolver } from '@aws-cdk/aws-appsync';
 import { Table, AttributeType, StreamViewType, BillingMode } from '@aws-cdk/aws-dynamodb';
 import { Role, ServicePrincipal, ManagedPolicy } from '@aws-cdk/aws-iam';
-
 
 export class AppSyncCdkStack extends cdk.Stack {
 

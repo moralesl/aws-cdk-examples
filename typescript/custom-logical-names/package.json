@@ -10,14 +10,13 @@
     "cdk": "cdk"
   },
   "devDependencies": {
-    "aws-cdk": "*",
+    "aws-cdk": "^2.182.0",
     "ts-node": "^8.1.0",
-    "typescript": "~3.7.2"
+    "typescript": "~5.7.0"
   },
   "dependencies": {
-    "@aws-cdk/aws-s3": "*",
-    "@aws-cdk/aws-sns": "*",
-    "@aws-cdk/core": "*",
-    "source-map-support": "^0.5.9"
+    "source-map-support": "^0.5.9",
+    "aws-cdk-lib": "^2.182.0",
+    "constructs": "^10.0.0"
   }
 }

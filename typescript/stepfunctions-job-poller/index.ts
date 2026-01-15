@@ -1,6 +1,8 @@
-import cdk = require('@aws-cdk/core');
-import sfn = require('@aws-cdk/aws-stepfunctions');
-import sfn_tasks = require('@aws-cdk/aws-stepfunctions-tasks');
+import {
+  cdk,
+  aws_stepfunctions as sfn,
+  aws_stepfunctions-tasks as sfn_tasks
+} from 'aws-cdk-lib';
 
 class JobPollerStack extends cdk.Stack {
     constructor(scope: cdk.App, id: string, props: cdk.StackProps = {}) {

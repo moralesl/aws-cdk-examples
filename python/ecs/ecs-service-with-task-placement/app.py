@@ -2,11 +2,13 @@ from aws_cdk import (
     aws_ec2 as ec2,
     aws_ecs as ecs,
     aws_elasticloadbalancingv2 as elbv2,
-    core,
+    Stack,
+    App,
+    Duration,
 )
 
-app = core.App()
-stack = core.Stack(app, "aws-ecs-integ-ecs")
+app = App()
+stack = Stack(app, "aws-ecs-integ-ecs")
 
 # Create a cluster
 vpc = ec2.Vpc(

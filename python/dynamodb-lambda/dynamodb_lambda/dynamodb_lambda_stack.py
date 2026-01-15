@@ -1,15 +1,18 @@
+from constructs import Construct
 from aws_cdk import (
-    core,
     aws_lambda,
     aws_dynamodb,
     aws_events,
     aws_events_targets,
+    Stack,
+    App,
+    Duration,
 )
 
 
-class DynamodbLambdaStack(core.Stack):
+class DynamodbLambdaStack(Stack):
 
-    def __init__(self, scope: core.Construct, id: str, **kwargs) -> None:
+    def __init__(self, scope: Construct, id: str, **kwargs) -> None:
         super().__init__(scope, id, **kwargs)
 
         # create dynamo table
@@ -23,7 +26,7 @@ class DynamodbLambdaStack(core.Stack):
 
         # create producer lambda function
         producer_lambda = aws_lambda.Function(self, "producer_lambda_function",
-                                              runtime=aws_lambda.Runtime.PYTHON_3_6,
+                                              runtime=aws_lambda.Runtime.PYTHON_3_12,
                                               handler="lambda_function.lambda_handler",
                                               code=aws_lambda.Code.asset("./lambda/producer"))
 
@@ -34,7 +37,7 @@ class DynamodbLambdaStack(core.Stack):
 
         # create consumer lambda function
         consumer_lambda = aws_lambda.Function(self, "consumer_lambda_function",
-                                              runtime=aws_lambda.Runtime.PYTHON_3_6,
+                                              runtime=aws_lambda.Runtime.PYTHON_3_12,
                                               handler="lambda_function.lambda_handler",
                                               code=aws_lambda.Code.asset("./lambda/consumer"))
 
@@ -46,7 +49,7 @@ class DynamodbLambdaStack(core.Stack):
         # create a Cloudwatch Event rule
         one_minute_rule = aws_events.Rule(
             self, "one_minute_rule",
-            schedule=aws_events.Schedule.rate(core.Duration.minutes(1)),
+            schedule=aws_events.Schedule.rate(Duration.minutes(1)),
         )
 
         # Add target to Cloudwatch Event

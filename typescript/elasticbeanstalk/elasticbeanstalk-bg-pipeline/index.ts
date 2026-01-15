@@ -1,9 +1,11 @@
-import cdk = require('@aws-cdk/core');
-import cpactions = require('@aws-cdk/aws-codepipeline-actions');
-import cp = require('@aws-cdk/aws-codepipeline');
-import cc = require('@aws-cdk/aws-codecommit');
-import lambda = require('@aws-cdk/aws-lambda');
-import s3 = require('@aws-cdk/aws-s3');
+import {
+  cdk,
+  aws_codepipeline-actions as cpactions,
+  aws_codepipeline as cp,
+  aws_codecommit as cc,
+  aws_lambda as lambda,
+  aws_s3 as s3
+} from 'aws-cdk-lib';
 
 export class CdkStack extends cdk.Stack {
   constructor(scope: cdk.App, id: string, props?: cdk.StackProps) {
@@ -24,7 +26,7 @@ export class CdkStack extends cdk.Stack {
     });
 
     const handler = new lambda.Function(this, 'BlueGreenLambda', {
-      runtime: lambda.Runtime.PYTHON_3_6,
+      runtime: lambda.Runtime.PYTHON_3_12,
       code: lambda.Code.asset('resources'),
       handler: 'blue_green.lambda_handler',
       environment: {
@@ -54,11 +56,9 @@ export class CdkStack extends cdk.Stack {
 
     sourceStage.addAction(sourceAction);
 
-
     const deployStage = pipeline.addStage({
       stageName: 'Deploy'
     });
-
 
     const lambdaAction = new cpactions.LambdaInvokeAction({
       actionName: 'InvokeAction',
@@ -72,7 +72,6 @@ export class CdkStack extends cdk.Stack {
     });
 
     deployStage.addAction(lambdaAction);
-
 
   }
 }

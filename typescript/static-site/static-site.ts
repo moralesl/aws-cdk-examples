@@ -1,11 +1,16 @@
 #!/usr/bin/env node
-import cloudfront = require('@aws-cdk/aws-cloudfront');
-import route53 = require('@aws-cdk/aws-route53');
-import s3 = require('@aws-cdk/aws-s3');
-import s3deploy = require('@aws-cdk/aws-s3-deployment');
-import acm = require('@aws-cdk/aws-certificatemanager');
-import cdk = require('@aws-cdk/core');
-import targets = require('@aws-cdk/aws-route53-targets/lib');
+
+import { Construct } from 'constructs';
+import {
+  aws_cloudfront as cloudfront,
+  aws_route53 as route53,
+  aws_s3 as s3,
+  aws_s3_deployment as s3deploy,
+  aws_certificatemanager as acm,
+  cdk,
+  aws_route53_targets/lib as targets
+} from 'aws-cdk-lib';
+
 import { Construct } from '@aws-cdk/core';
 
 export interface StaticSiteProps {

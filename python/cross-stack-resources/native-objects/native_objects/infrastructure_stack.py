@@ -1,11 +1,14 @@
+from constructs import Construct
 from aws_cdk import (
     aws_lambda as lambda_,
-    core
+    Stack,
+    App,
+    Duration,
 )
 
-class InfrastructureStack(core.Stack):
+class InfrastructureStack(Stack):
 
-    def __init__(self, scope: core.Construct, id: str, **kwargs) -> None:
+    def __init__(self, scope: Construct, id: str, **kwargs) -> None:
         super().__init__(scope, id, **kwargs)
 
         my_main_func = lambda_.Function(
@@ -13,7 +16,7 @@ class InfrastructureStack(core.Stack):
             "myMainFunction",
             code=lambda_.InlineCode("def main(event, context)\n  print('hello, world')"),
             handler='index.main',
-            runtime=lambda_.Runtime.PYTHON_3_7
+            runtime=lambda_.Runtime.PYTHON_3_12
         )
         
         # We assign the function to a local variable for the Object.

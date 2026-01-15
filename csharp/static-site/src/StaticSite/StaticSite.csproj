@@ -6,14 +6,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <!-- CDK Construct Library dependencies -->
-    <PackageReference Include="Amazon.CDK" Version="1.18.0" />
-    <PackageReference Include="Amazon.CDK.AWS.CloudFront" Version="1.18.0" />
-    <PackageReference Include="Amazon.CDK.AWS.Route53" Version="1.18.0" />
-    <PackageReference Include="Amazon.CDK.AWS.Route53.Targets" Version="1.18.0" />
-    <PackageReference Include="Amazon.CDK.AWS.S3" Version="1.18.0" />
-    <PackageReference Include="Amazon.CDK.AWS.S3.Deployment" Version="1.18.0" />
-    <PackageReference Include="Amazon.CDK.AWS.CertificateManager" Version="1.18.0" />    
-  </ItemGroup>
+    <!-- CDK Construct Library dependencies -->  <PackageReference Include="Amazon.CDK.Lib" Version="2.182.0" />
+    <PackageReference Include="Constructs" Version="[10.0.0,11.0.0)" />
+    </ItemGroup>
 
 </Project>

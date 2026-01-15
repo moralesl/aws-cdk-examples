@@ -1,7 +1,11 @@
-import events = require('@aws-cdk/aws-events');
-import targets = require('@aws-cdk/aws-events-targets');
-import lambda = require('@aws-cdk/aws-lambda');
-import cdk = require('@aws-cdk/core');
+
+
+import {
+  aws_events as events,
+  aws_events_targets as targets,
+  aws_lambda as lambda,
+  cdk
+} from 'aws-cdk-lib';
 
 import fs = require('fs');
 
@@ -13,7 +17,7 @@ export class LambdaCronStack extends cdk.Stack {
       code: new lambda.InlineCode(fs.readFileSync('lambda-handler.py', { encoding: 'utf-8' })),
       handler: 'index.main',
       timeout: cdk.Duration.seconds(300),
-      runtime: lambda.Runtime.PYTHON_3_6,
+      runtime: lambda.Runtime.PYTHON_3_12,
     });
 
     // Run every day at 6PM UTC

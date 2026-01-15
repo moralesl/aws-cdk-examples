@@ -6,10 +6,10 @@ import java.io.IOException;
 import org.junit.Test;
 import org.skyscreamer.jsonassert.JSONAssert;
 import org.skyscreamer.jsonassert.JSONCompareMode;
-import software.amazon.awscdk.core.App;
-import software.amazon.awscdk.core.ConstructNode;
-import software.amazon.awscdk.core.IConstruct;
-import software.amazon.awscdk.core.Stack;
+import software.amazon.awscdk.App;
+import software.amazon.awscdk.ConstructNode;
+import software.amazon.awscdk.IConstruct;
+import software.amazon.awscdk.Stack;
 import software.amazon.awscdk.cxapi.CloudFormationStackArtifact;
 
 public class ResourceOverridesStackTest {

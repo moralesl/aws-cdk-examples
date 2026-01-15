@@ -1,14 +1,17 @@
+from constructs import Construct
 from aws_cdk import (
     aws_autoscaling as autoscaling,
     aws_ec2 as ec2,
     aws_ecs as ecs,
-    core,
+    Stack,
+    App,
+    Duration,
 )
 
 
-class ECSCluster(core.Stack):
+class ECSCluster(Stack):
 
-    def __init__(self, scope: core.Construct, id: str, **kwargs) -> None:
+    def __init__(self, scope: Construct, id: str, **kwargs) -> None:
         super().__init__(scope, id, *kwargs)
 
         vpc = ec2.Vpc(
@@ -36,6 +39,6 @@ class ECSCluster(core.Stack):
         cluster.add_capacity("DefaultAutoScalingGroup",
                              instance_type=ec2.InstanceType("t2.micro"))
 
-app = core.App()
+app = App()
 ECSCluster(app, "MyFirstEcsCluster")
 app.synth()

@@ -1,4 +1,11 @@
-import cdk = require("@aws-cdk/core");
+
+import { Construct } from 'constructs';
+import {
+  cdk,
+  aws_lambda as lambda,
+  aws_events_targets as targets
+} from 'aws-cdk-lib';
+
 import {
   CfnGraphQLApi,
   CfnApiKey,
@@ -8,8 +15,6 @@ import {
 } from "@aws-cdk/aws-appsync";
 import { Role, ServicePrincipal, PolicyStatement } from "@aws-cdk/aws-iam";
 import { Rule } from "@aws-cdk/aws-events";
-import lambda = require("@aws-cdk/aws-lambda");
-import targets = require("@aws-cdk/aws-events-targets");
 
 export class AppSyncCdkStack extends cdk.Stack {
   constructor(scope: cdk.Construct, id: string, props?: cdk.StackProps) {

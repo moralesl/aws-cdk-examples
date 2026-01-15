@@ -1,4 +1,6 @@
-import cdk = require('@aws-cdk/core');
+
+import { cdk } from 'aws-cdk-lib';
+
 import { MyCustomResource } from './my-custom-resource';
 
 /**

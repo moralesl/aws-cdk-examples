@@ -1,12 +1,14 @@
 from aws_cdk import (
-    core,
+    Stack,
+    App,
+    Duration,
 )
 
 from Base import Base
 from Pipeline import Pipeline
 
 props = {'namespace': 'cdk-example-pipeline'}
-app = core.App()
+app = App()
 
 # stack for ecr, bucket, codebuild
 base = Base(app, f"{props['namespace']}-base", props)

@@ -1,7 +1,9 @@
-import ecs = require('@aws-cdk/aws-ecs');
-import ecs_patterns = require('@aws-cdk/aws-ecs-patterns');
-import ec2 = require('@aws-cdk/aws-ec2');
-import cdk = require('@aws-cdk/core');
+import {
+  aws_ecs as ecs,
+  aws_ecs-patterns as ecs_patterns,
+  aws_ec2 as ec2,
+  cdk
+} from 'aws-cdk-lib';
 
 class AutoScalingFargateService extends cdk.Stack {
   constructor(scope: cdk.App, id: string, props?: cdk.StackProps) {

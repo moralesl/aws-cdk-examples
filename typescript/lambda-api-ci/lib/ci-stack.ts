@@ -1,3 +1,5 @@
+import { Construct } from 'constructs';
+
 import { CodeCommitSourceAction, CodeBuildAction } from "@aws-cdk/aws-codepipeline-actions"
 import { PolicyStatement } from "@aws-cdk/aws-iam"
 import { Construct, Stack, StackProps } from "@aws-cdk/core"

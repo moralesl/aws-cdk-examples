@@ -1,3 +1,11 @@
+import { Construct } from 'constructs';
+import {
+  cdk,
+  aws_apigateway as apigateway,
+  aws_lambda as lambda,
+  aws_s3 as s3
+} from 'aws-cdk-lib';
+
 // snippet-comment:[These are tags for the AWS doc team's sample catalog. Do not remove.]
 // snippet-comment:[This should be in the lib/ directory]
 // snippet-comment:[and only works with my_widget_service.ts in the bin/ directory]
@@ -27,10 +35,6 @@
 // OF ANY KIND, either express or implied. See the License for the specific
 // language governing permissions and limitations under the License.
 // snippet-start:[cdk.typescript.widget_service]
-import cdk = require("@aws-cdk/core");
-import apigateway = require("@aws-cdk/aws-apigateway");
-import lambda = require("@aws-cdk/aws-lambda");
-import s3 = require("@aws-cdk/aws-s3");
 
 export class WidgetService extends cdk.Construct {
   constructor(scope: cdk.Construct, id: string) {

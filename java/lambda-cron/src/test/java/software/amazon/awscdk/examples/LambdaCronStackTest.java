@@ -11,8 +11,8 @@ import java.util.List;
 import java.util.stream.Collectors;
 import org.junit.Before;
 import org.junit.Test;
-import software.amazon.awscdk.core.App;
-import software.amazon.awscdk.core.Stack;
+import software.amazon.awscdk.App;
+import software.amazon.awscdk.Stack;
 
 public class LambdaCronStackTest {
   private JsonNode actualStack;

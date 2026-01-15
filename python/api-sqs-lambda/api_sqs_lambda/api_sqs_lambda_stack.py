@@ -1,15 +1,18 @@
+from constructs import Construct
 from aws_cdk import (
     aws_sqs as sqs,
     aws_iam as iam,
     aws_apigateway as apigw,
     aws_lambda as _lambda,
     aws_lambda_event_sources as lambda_event_source,
-    core
+    Stack,
+    App,
+    Duration,
 )
 
-class ApiSqsLambdaStack(core.Stack):
+class ApiSqsLambdaStack(Stack):
 
-    def __init__(self, scope: core.Construct, id: str, **kwargs) -> None:
+    def __init__(self, scope: Construct, id: str, **kwargs) -> None:
         super().__init__(scope, id, **kwargs)
 
         #Create the SQS queue
@@ -67,7 +70,7 @@ class ApiSqsLambdaStack(core.Stack):
         #Creating Lambda function that will be triggered by the SQS Queue
         sqs_lambda = _lambda.Function(self,'SQSTriggerLambda',
             handler='lambda-handler.handler',
-            runtime=_lambda.Runtime.PYTHON_3_7,
+            runtime=_lambda.Runtime.PYTHON_3_12,
             code=_lambda.Code.asset('lambda'),
         )
 

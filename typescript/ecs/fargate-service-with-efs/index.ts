@@ -1,12 +1,15 @@
-import * as cdk from '@aws-cdk/core';
-import * as ec2 from '@aws-cdk/aws-ec2';
-import * as ecs from '@aws-cdk/aws-ecs';
-import * as ecs_patterns from '@aws-cdk/aws-ecs-patterns';
-import * as efs from '@aws-cdk/aws-efs';
-import * as cr from '@aws-cdk/custom-resources';
+
+
+import {
+  cdk,
+  aws_ec2 as ec2,
+  aws_ecs as ecs,
+  aws_ecs-patterns as ecs_patterns,
+  aws_efs as efs,
+  custom-resources as cr
+} from 'aws-cdk-lib';
+
 import {FargateEfsCustomResource} from "./efs-mount-fargate-cr";
-
-
 
 class FargateEfs extends cdk.Stack {
   constructor(scope: cdk.App, id: string, props?: cdk.StackProps) {
@@ -22,7 +25,6 @@ class FargateEfs extends cdk.Stack {
       performanceMode: efs.PerformanceMode.GENERAL_PURPOSE,
       throughputMode: efs.ThroughputMode.BURSTING
     });
-
 
      const params = {
       FileSystemId: fileSystem.fileSystemId,

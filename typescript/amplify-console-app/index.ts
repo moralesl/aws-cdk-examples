@@ -1,4 +1,7 @@
-import cdk = require('@aws-cdk/core');
+
+import { Construct } from 'constructs';
+import { cdk } from 'aws-cdk-lib';
+
 import { CfnApp, CfnBranch } from '@aws-cdk/aws-amplify';
 
 export class AmplifyConsoleAppCdkStack extends cdk.Stack {
