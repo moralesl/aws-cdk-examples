@@ -1,7 +1,12 @@
-import autoscaling = require('@aws-cdk/aws-autoscaling');
-import ec2 = require('@aws-cdk/aws-ec2');
-import s3 = require('@aws-cdk/aws-s3');
-import cdk = require('@aws-cdk/core');
+
+
+import {
+  aws_autoscaling as autoscaling,
+  aws_ec2 as ec2,
+  aws_s3 as s3,
+  cdk
+} from 'aws-cdk-lib';
+
 import assert = require('assert');
 
 class ResourceOverridesExample extends cdk.Stack {

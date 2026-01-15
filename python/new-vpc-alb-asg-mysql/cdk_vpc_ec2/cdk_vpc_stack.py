@@ -1,10 +1,9 @@
-from aws_cdk import core
 import aws_cdk.aws_ec2 as ec2
 
 
-class CdkVpcStack(core.Stack):
+class CdkVpcStack(Stack):
 
-    def __init__(self, scope: core.Construct, id: str, **kwargs) -> None:
+    def __init__(self, scope: Construct, id: str, **kwargs) -> None:
         super().__init__(scope, id, **kwargs)
 
         # The code that defines your stack goes here
@@ -30,5 +29,5 @@ class CdkVpcStack(core.Stack):
                            # nat_gateway_provider=ec2.NatProvider.gateway(),
                            nat_gateways=2,
                            )
-        core.CfnOutput(self, "Output",
+        CfnOutput(self, "Output",
                        value=self.vpc.vpc_id)

@@ -7,8 +7,8 @@ import java.net.URL;
 import java.util.NoSuchElementException;
 import java.util.Optional;
 import java.util.stream.StreamSupport;
-import software.amazon.awscdk.core.ConstructNode;
-import software.amazon.awscdk.core.Stack;
+import software.amazon.awscdk.ConstructNode;
+import software.amazon.awscdk.Stack;
 
 public class TestUtils {
   private static ObjectMapper JSON = new ObjectMapper();

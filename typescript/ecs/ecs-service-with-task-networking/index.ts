@@ -1,6 +1,8 @@
-import cdk = require('@aws-cdk/core');
-import ec2 = require('@aws-cdk/aws-ec2');
-import ecs = require('@aws-cdk/aws-ecs');
+import {
+  cdk,
+  aws_ec2 as ec2,
+  aws_ecs as ecs
+} from 'aws-cdk-lib';
 
 // Based on https://aws.amazon.com/blogs/compute/introducing-cloud-native-networking-for-ecs-containers/
 const app = new cdk.App();

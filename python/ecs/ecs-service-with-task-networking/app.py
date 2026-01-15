@@ -2,13 +2,15 @@ from aws_cdk import (
     aws_ec2 as ec2,
     aws_ecs as ecs,
     aws_elasticloadbalancingv2 as elbv2,
-    core,
+    Stack,
+    App,
+    Duration,
 )
 
 # Based on https://aws.amazon.com/blogs/compute/introducing-cloud-native-networking-for-ecs-containers/
 
-app = core.App()
-stack = core.Stack(app, "ec2-service-with-task-networking")
+app = App()
+stack = Stack(app, "ec2-service-with-task-networking")
 
 # Create a cluster
 vpc = ec2.Vpc(

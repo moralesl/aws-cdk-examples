@@ -1,15 +1,18 @@
 from aws_cdk.aws_ec2 import SubnetType
+from constructs import Construct
 from aws_cdk import (
     aws_ec2 as ec2,
     aws_autoscaling as autoscaling,
     aws_elasticloadbalancingv2 as elbv2,
-    core
-    )
+    Stack,
+    App,
+    Duration,
+)
 
 
-class ASGStack(core.Stack):
+class ASGStack(Stack):
 
-    def __init__(self, scope: core.Construct, id: str, props, **kwargs) -> None:
+    def __init__(self, scope: Construct, id: str, props, **kwargs) -> None:
         super().__init__(scope, id, **kwargs)
 
         userdata_file = open("./userdata.sh", "rb").read()

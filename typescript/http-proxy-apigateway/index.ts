@@ -1,4 +1,6 @@
-import * as cdk from "@aws-cdk/core";
+
+
+import { cdk } from 'aws-cdk-lib';
 
 import { EndpointType } from "@aws-cdk/aws-apigateway";
 

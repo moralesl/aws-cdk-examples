@@ -1,8 +1,13 @@
-import ecs = require('@aws-cdk/aws-ecs');
-import ec2 = require('@aws-cdk/aws-ec2');
-import elbv2 = require('@aws-cdk/aws-elasticloadbalancingv2');
-import { Stack, Construct, StackProps, CfnOutput } from '@aws-cdk/core';
 
+
+import { Construct } from 'constructs';
+import {
+  aws_ecs as ecs,
+  aws_ec2 as ec2,
+  aws_elasticloadbalancingv2 as elbv2
+} from 'aws-cdk-lib';
+
+import { Stack, Construct, StackProps, CfnOutput } from '@aws-cdk/core';
 
 //---------------------------------------------------------------------------
 //  Load balancer stack

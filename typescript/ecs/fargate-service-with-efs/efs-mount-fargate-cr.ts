@@ -1,9 +1,14 @@
-import * as lambda from '@aws-cdk/aws-lambda';
-import * as cdk from '@aws-cdk/core';
-import * as iam from '@aws-cdk/aws-iam';
-import * as cr from '@aws-cdk/custom-resources';
-import fs = require('fs');
 
+
+import { Construct } from 'constructs';
+import {
+  aws_lambda as lambda,
+  cdk,
+  aws_iam as iam,
+  custom-resources as cr
+} from 'aws-cdk-lib';
+
+import fs = require('fs');
 
 export interface FargateEfsCustomResourceProps {
   /**
@@ -15,7 +20,6 @@ export interface FargateEfsCustomResourceProps {
   EfsFileSystemId: string;
   EfsMountName: string
 }
-
 
 export class FargateEfsCustomResource extends cdk.Construct {
   public readonly response: string;

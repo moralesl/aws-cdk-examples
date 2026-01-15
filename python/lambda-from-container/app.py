@@ -1,13 +1,16 @@
 import os
+from constructs import Construct
 from aws_cdk import (
-    core,
     aws_lambda,
-    aws_ecr
+    aws_ecr,
+    Stack,
+    App,
+    Duration,
 )
 
 
-class LambdaContainerFunctionStack(core.Stack):
-    def __init__(self, scope: core.Construct, id: str, **kwargs) -> None:
+class LambdaContainerFunctionStack(Stack):
+    def __init__(self, scope: Construct, id: str, **kwargs) -> None:
         super().__init__(scope, id, **kwargs)
 
 
@@ -74,7 +77,7 @@ class LambdaContainerFunctionStack(core.Stack):
           function_name = "sampleContainerFunction",
           memory_size   = 128,
           reserved_concurrent_executions = 10,
-          timeout       = core.Duration.seconds(10),
+          timeout       = Duration.seconds(10),
         ) ## aws_lambda.Function
 
 
@@ -82,7 +85,7 @@ class LambdaContainerFunctionStack(core.Stack):
 
 
 
-app = core.App()
+app = App()
 env = {'region': 'us-east-1'}
 
 LambdaContainerFunctionStack(app, "LambdaContainerFunctionStack", env=env)

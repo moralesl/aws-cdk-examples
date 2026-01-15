@@ -1,8 +1,10 @@
 package software.amazon.awscdk.examples;
 
+import software.constructs.Construct;
+
 import java.util.Arrays;
 import java.util.List;
-import software.amazon.awscdk.core.Construct;
+import software.amazon.awscdk.Construct;
 import software.amazon.awscdk.services.sns.Topic;
 import software.amazon.awscdk.services.sns.subscriptions.SqsSubscription;
 import software.amazon.awscdk.services.sqs.Queue;

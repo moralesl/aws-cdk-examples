@@ -2,18 +2,21 @@ import os.path
 
 from aws_cdk.aws_s3_assets import Asset
 
+from constructs import Construct
 from aws_cdk import (
     aws_ec2 as ec2,
     aws_iam as iam,
-    core    
+    Stack,
+    App,
+    Duration,
 )
 
 dirname = os.path.dirname(__file__)
 
 
-class EC2InstanceStack(core.Stack):
+class EC2InstanceStack(Stack):
 
-    def __init__(self, scope: core.Construct, id: str, **kwargs) -> None:
+    def __init__(self, scope: Construct, id: str, **kwargs) -> None:
         super().__init__(scope, id, **kwargs)
 
         # VPC
@@ -56,7 +59,7 @@ class EC2InstanceStack(core.Stack):
             )
         asset.grant_read(instance.role)
 
-app = core.App()
+app = App()
 EC2InstanceStack(app, "ec2-instance")
 
 app.synth()

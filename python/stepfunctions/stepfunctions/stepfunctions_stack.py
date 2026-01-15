@@ -1,12 +1,14 @@
 from aws_cdk import (
     aws_stepfunctions as sfn,
     aws_stepfunctions_tasks as sfn_tasks,
-    core,
+    Stack,
+    App,
+    Duration,
 )
 
 
-class JobPollerStack(core.Stack):
-    def __init__(self, app: core.App, id: str, **kwargs) -> None:
+class JobPollerStack(Stack):
+    def __init__(self, app: App, id: str, **kwargs) -> None:
         super().__init__(app, id, **kwargs)
 
         submit_job_activity = sfn.Activity(
@@ -85,5 +87,5 @@ class JobPollerStack(core.Stack):
         sfn.StateMachine(
             self, "StateMachine",
             definition=definition,
-            timeout=core.Duration.seconds(30),
+            timeout=Duration.seconds(30),
         )

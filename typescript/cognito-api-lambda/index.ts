@@ -54,7 +54,6 @@ export class CognitoProtectedApi extends Stack {
   }
 }
 
-
 const app = new App();
 new CognitoProtectedApi(app, 'CognitoProtectedApi');
 app.synth();

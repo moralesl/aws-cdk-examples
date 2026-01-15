@@ -1,4 +1,3 @@
-from aws_cdk import core
 import aws_cdk.aws_ec2 as ec2
 import aws_cdk.aws_elasticloadbalancingv2 as elb
 import aws_cdk.aws_autoscaling as autoscaling
@@ -14,9 +13,9 @@ with open("./user_data/user_data.sh") as f:
     user_data = f.read()
 
 
-class CdkEc2Stack(core.Stack):
+class CdkEc2Stack(Stack):
 
-    def __init__(self, scope: core.Construct, id: str, vpc, **kwargs) -> None:
+    def __init__(self, scope: Construct, id: str, vpc, **kwargs) -> None:
         super().__init__(scope, id, **kwargs)
 
         # Create Bastion
@@ -78,5 +77,5 @@ class CdkEc2Stack(core.Stack):
                              port=80,
                              targets=[self.asg])
 
-        core.CfnOutput(self, "Output",
+        CfnOutput(self, "Output",
                        value=alb.load_balancer_dns_name)

@@ -1,3 +1,5 @@
+import { Construct } from 'constructs';
+
 import { LambdaIntegration, MethodLoggingLevel, RestApi } from "@aws-cdk/aws-apigateway"
 import { PolicyStatement } from "@aws-cdk/aws-iam"
 import { Function, Runtime, AssetCode, Code } from "@aws-cdk/aws-lambda"

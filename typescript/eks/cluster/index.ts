@@ -1,8 +1,10 @@
-import autoscaling = require('@aws-cdk/aws-autoscaling');
-import iam = require('@aws-cdk/aws-iam');
-import ec2 = require('@aws-cdk/aws-ec2');
-import eks = require('@aws-cdk/aws-eks');
-import cdk = require('@aws-cdk/core');
+import {
+  aws_autoscaling as autoscaling,
+  aws_iam as iam,
+  aws_ec2 as ec2,
+  aws_eks as eks,
+  cdk
+} from 'aws-cdk-lib';
 
 class EKSCluster extends cdk.Stack {
   constructor(scope: cdk.App, id: string, props?: cdk.StackProps) {

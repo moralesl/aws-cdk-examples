@@ -1,8 +1,11 @@
+import {
+  aws_autoscaling as autoscaling,
+  aws_ec2 as ec2,
+  aws_elasticloadbalancingv2 as elbv2,
+  cdk
+} from 'aws-cdk-lib';
+
 #!/usr/bin/env node
-import autoscaling = require('@aws-cdk/aws-autoscaling');
-import ec2 = require('@aws-cdk/aws-ec2');
-import elbv2 = require('@aws-cdk/aws-elasticloadbalancingv2');
-import cdk = require('@aws-cdk/core');
 
 class LoadBalancerStack extends cdk.Stack {
   constructor(app: cdk.App, id: string) {

@@ -2,11 +2,14 @@ from aws_cdk import (
     aws_ec2 as ec2,
     aws_ecs as ecs,
     aws_elasticloadbalancingv2 as elbv2,
-    core,
+    Stack,
+    App,
+    Duration,
+    CfnOutput,
 )
 
-app = core.App()
-stack = core.Stack(app, "aws-ec2-integ-ecs")
+app = App()
+stack = Stack(app, "aws-ec2-integ-ecs")
 
 # Create a cluster
 vpc = ec2.Vpc(
@@ -58,9 +61,9 @@ listener = lb.add_listener(
 )
 
 health_check = elbv2.HealthCheck(
-    interval=core.Duration.seconds(60),
+    interval=Duration.seconds(60),
     path="/health",
-    timeout=core.Duration.seconds(5)
+    timeout=Duration.seconds(5)
 )
 
 # Attach ALB to ECS Service
@@ -71,7 +74,7 @@ listener.add_targets(
     health_check=health_check,
 )
 
-core.CfnOutput(
+CfnOutput(
     stack, "LoadBalancerDNS",
     value=lb.load_balancer_dns_name
 )

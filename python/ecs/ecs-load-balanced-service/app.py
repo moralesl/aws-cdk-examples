@@ -1,14 +1,18 @@
+from constructs import Construct
 from aws_cdk import (
     aws_ec2 as ec2,
     aws_ecs as ecs,
     aws_ecs_patterns as ecs_patterns,
-    core,
+    Stack,
+    App,
+    Duration,
+    CfnOutput,
 )
 
 
-class BonjourECS(core.Stack):
+class BonjourECS(Stack):
 
-    def __init__(self, scope: core.Construct, id: str, **kwargs) -> None:
+    def __init__(self, scope: Construct, id: str, **kwargs) -> None:
         super().__init__(scope, id, *kwargs)
 
         vpc = ec2.Vpc(
@@ -33,11 +37,11 @@ class BonjourECS(core.Stack):
             }
         )
 
-        core.CfnOutput(
+        CfnOutput(
             self, "LoadBalancerDNS",
             value=ecs_service.load_balancer.load_balancer_dns_name
         )
 
-app = core.App()
+app = App()
 BonjourECS(app, "Bonjour")
 app.synth()

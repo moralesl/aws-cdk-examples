@@ -1,6 +1,8 @@
-import ec2 = require('@aws-cdk/aws-ec2');
-import ecs = require('@aws-cdk/aws-ecs');
-import cdk = require('@aws-cdk/core');
+import {
+  aws_ec2 as ec2,
+  aws_ecs as ecs,
+  cdk
+} from 'aws-cdk-lib';
 
 class WillkommenECS extends cdk.Stack {
   constructor(scope: cdk.App, id: string, props?: cdk.StackProps) {

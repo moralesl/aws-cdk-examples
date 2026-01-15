@@ -1,7 +1,9 @@
-#!/usr/bin/env node
-import * as cdk from '@aws-cdk/core';
-import * as elasticbeanstalk from '@aws-cdk/aws-elasticbeanstalk';
+import {
+  cdk,
+  aws_elasticbeanstalk as elasticbeanstalk
+} from 'aws-cdk-lib';
 
+#!/usr/bin/env node
 
 export class CdkStack extends cdk.Stack {
   constructor(scope: cdk.App, id: string, props?: cdk.StackProps) {

@@ -1,7 +1,9 @@
-import ecs = require('@aws-cdk/aws-ecs');
-import ec2 = require('@aws-cdk/aws-ec2');
-import elbv2 = require('@aws-cdk/aws-elasticloadbalancingv2');
-import cdk = require('@aws-cdk/core');
+import {
+  aws_ecs as ecs,
+  aws_ec2 as ec2,
+  aws_elasticloadbalancingv2 as elbv2,
+  cdk
+} from 'aws-cdk-lib';
 
 const app = new cdk.App();
 const stack = new cdk.Stack(app, 'aws-ecs-integ-ecs');

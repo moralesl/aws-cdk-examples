@@ -1,5 +1,7 @@
 #!/usr/bin/env node
-import cdk = require('@aws-cdk/core');
+
+import { cdk } from 'aws-cdk-lib';
+
 import { StaticSite } from './static-site';
 
 /**

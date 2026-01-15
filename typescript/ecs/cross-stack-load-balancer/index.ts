@@ -1,5 +1,11 @@
-import ecs = require('@aws-cdk/aws-ecs');
-import ec2 = require('@aws-cdk/aws-ec2');
+
+
+import { Construct } from 'constructs';
+import {
+  aws_ecs as ecs,
+  aws_ec2 as ec2
+} from 'aws-cdk-lib';
+
 import { Stack, Construct, StackProps, App } from '@aws-cdk/core';
 import { SplitAtListener_LoadBalancerStack, SplitAtListener_ServiceStack } from './split-at-listener';
 import { SplitAtTargetGroup_LoadBalancerStack, SplitAtTargetGroup_ServiceStack } from './split-at-targetgroup';

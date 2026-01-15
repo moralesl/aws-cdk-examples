@@ -1,19 +1,22 @@
+from constructs import Construct
 from aws_cdk import (
     aws_lambda as _lambda,
     aws_s3 as _s3,
     aws_s3_notifications,
-    core
+    Stack,
+    App,
+    Duration,
 )
 
 
-class S3TriggerStack(core.Stack):
+class S3TriggerStack(Stack):
 
-    def __init__(self, scope: core.Construct, id: str, **kwargs) -> None:
+    def __init__(self, scope: Construct, id: str, **kwargs) -> None:
         super().__init__(scope, id, **kwargs)
 
         # create lambda function
         function = _lambda.Function(self, "lambda_function",
-                                    runtime=_lambda.Runtime.PYTHON_3_7,
+                                    runtime=_lambda.Runtime.PYTHON_3_12,
                                     handler="lambda-handler.main",
                                     code=_lambda.Code.asset("./lambda"))
         # create s3 bucket

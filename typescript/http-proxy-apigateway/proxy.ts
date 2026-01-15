@@ -1,6 +1,7 @@
-import { Construct, CfnOutput } from "@aws-cdk/core";
+import { Construct } from 'constructs';
+import { aws_apigateway as apiGateway } from 'aws-cdk-lib';
 
-import * as apiGateway from "@aws-cdk/aws-apigateway";
+import { Construct, CfnOutput } from "@aws-cdk/core";
 
 export interface ProxyProps {
   readonly apiName: string;

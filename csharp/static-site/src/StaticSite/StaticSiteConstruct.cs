@@ -7,6 +7,7 @@ using Amazon.CDK.AWS.CertificateManager;
 using Amazon.CDK.AWS.CloudFront;
 using System.Linq;
 
+using Constructs;
 namespace StaticSite
 {
     public class StaticSiteConstructProps

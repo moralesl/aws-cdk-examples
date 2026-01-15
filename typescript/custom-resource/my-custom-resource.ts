@@ -1,6 +1,11 @@
-import cfn = require('@aws-cdk/aws-cloudformation');
-import lambda = require('@aws-cdk/aws-lambda');
-import cdk = require('@aws-cdk/core');
+
+
+import { Construct } from 'constructs';
+import {
+  aws_cloudformation as cfn,
+  aws_lambda as lambda,
+  cdk
+} from 'aws-cdk-lib';
 
 import fs = require('fs');
 
@@ -23,7 +28,7 @@ export class MyCustomResource extends cdk.Construct {
         code: new lambda.InlineCode(fs.readFileSync('custom-resource-handler.py', { encoding: 'utf-8' })),
         handler: 'index.main',
         timeout: cdk.Duration.seconds(300),
-        runtime: lambda.Runtime.PYTHON_3_6,
+        runtime: lambda.Runtime.PYTHON_3_12,
       })),
       properties: props
     });
